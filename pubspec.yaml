@@ -1,0 +1,34 @@
+name: aki_pink_bouquet
+description: A handcrafted responsive GitHub Pages Flutter Web experience with a sealed envelope, blooming watercolor pink bouquet, tilted Polaroid of Aki, and handwritten love notes.
+publish_to: 'none'
+version: 2.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: false
+  assets:
+    - assets/images/aki_portrait.webp
+    - assets/images/botanical/bouquet_main.webp
+    - assets/images/botanical/spray_branch.webp
+    - assets/images/botanical/cluster_left.webp
+    - assets/images/botanical/cluster_right.webp
+  fonts:
+    - family: Caveat
+      fonts:
+        - asset: assets/fonts/Caveat-SemiBold.ttf
+          weight: 600
+    - family: CormorantInfant
+      fonts:
+        - asset: assets/fonts/CormorantInfant-MediumItalic.ttf
+          weight: 500
+          style: italic

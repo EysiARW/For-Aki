@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A blooming pink brush-style bouquet for Aki.">
+  <meta name="theme-color" content="#F7F1E8">
+
+  <!-- Open Graph preview when sharing the GitHub Pages link -->
+  <meta property="og:title" content="For Aki">
+  <meta property="og:description" content="A hand-painted pink bouquet blooming just for you.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eysiarw.github.io/For-Aki/">
+  <meta property="og:image" content="https://eysiarw.github.io/For-Aki/icons/Icon-512.png">
+
+  <!-- iOS / PWA meta tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="For Aki">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>For Aki</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 46%, #FCF9F4 0%, #F7F1E8 62%, #EEE4D8 100%);
+    }
+
+    #bouquet-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: radial-gradient(circle at 50% 46%, #FCF9F4 0%, #F7F1E8 62%, #EEE4D8 100%);
+      transition: opacity 0.6s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    #bouquet-loader.hidden {
+      opacity: 0;
+    }
+
+    .loader-bloom {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #FFF5FA 0%, #F9A8D4 45%, #EC4899 100%);
+      box-shadow: 0 0 32px rgba(244, 114, 182, 0.42);
+      animation: bloomPulse 1.6s ease-in-out infinite;
+    }
+
+    .loader-caption {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: #C8497C;
+      opacity: 0.9;
+    }
+
+    @keyframes bloomPulse {
+      0%, 100% {
+        transform: scale(0.84);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader-bloom {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="bouquet-loader" aria-label="Loading pink bouquet animation">
+    <div class="loader-bloom"></div>
+    <div class="loader-caption">blooming for you...</div>
+  </div>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('bouquet-loader');
+      if (!loader) return;
+      loader.classList.add('hidden');
+      setTimeout(function () {
+        if (loader.parentNode) loader.parentNode.removeChild(loader);
+      }, 650);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
