@@ -12,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('BouquetExperienceConfig', () {
-    test('contains all seven requested love messages verbatim', () {
+    test('contains all twelve requested love messages and kiss emojis verbatim', () {
       final BouquetExperienceConfig config = BouquetExperienceConfig.forAki();
       final List<String> texts =
           config.messages.map((LoveMessage m) => m.text).toList();
@@ -27,6 +27,11 @@ void main() {
           'miss na miss na kitaaaa',
           'i miss you so so much baby',
           'crush na crush kita',
+          'mwuaaa mwuaaaa',
+          'mwuaaaa',
+          'mwaaa mwaaa',
+          '😘',
+          '😚',
         ]),
       );
     });
@@ -68,7 +73,7 @@ void main() {
 
         expect(composition.backgroundPlates, isNotEmpty);
         expect(composition.foregroundPlates.length, equals(2));
-        expect(placements.length, equals(7));
+        expect(placements.length, equals(12));
 
         for (final LoveNotePlacement p in placements) {
           expect(p.center.dx, greaterThan(0));

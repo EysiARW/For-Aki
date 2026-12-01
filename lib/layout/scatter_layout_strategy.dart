@@ -90,13 +90,18 @@ final class LandscapeScatterStrategy extends ScatterLayoutStrategy {
   const LandscapeScatterStrategy();
 
   static const List<({double fx, double fy, double tiltDeg})> _anchors = [
-    (fx: 0.25, fy: 0.13, tiltDeg: -2.8), // i love you so so much my baby
-    (fx: 0.67, fy: 0.12, tiltDeg: 1.8),  // love na love kita aki (+ underline)
-    (fx: 0.175, fy: 0.42, tiltDeg: -3.0), // super pretty mo baby (+ arrow -> Polaroid)
-    (fx: 0.84, fy: 0.56, tiltDeg: 2.2),  // mahal na mahal kita, love love ko
-    (fx: 0.175, fy: 0.68, tiltDeg: 2.6), // miss na miss na kitaaaa
-    (fx: 0.27, fy: 0.89, tiltDeg: -1.4), // i miss you so so much baby
-    (fx: 0.78, fy: 0.76, tiltDeg: -2.6), // crush na crush kita (+ arrow -> Polaroid)
+    (fx: 0.24, fy: 0.13, tiltDeg: -2.8),  // i love you so so much my baby
+    (fx: 0.68, fy: 0.12, tiltDeg: 1.8),   // love na love kita aki (+ underline)
+    (fx: 0.175, fy: 0.42, tiltDeg: -3.0), // super pretty mo baby (+ arrow)
+    (fx: 0.84, fy: 0.56, tiltDeg: 2.2),   // mahal na mahal kita, love love ko
+    (fx: 0.175, fy: 0.68, tiltDeg: 2.6),  // miss na miss na kitaaaa
+    (fx: 0.27, fy: 0.89, tiltDeg: -1.4),  // i miss you so so much baby
+    (fx: 0.78, fy: 0.75, tiltDeg: -2.6),  // crush na crush kita (+ arrow)
+    (fx: 0.48, fy: 0.075, tiltDeg: -1.6), // mwuaaa mwuaaaa
+    (fx: 0.72, fy: 0.27, tiltDeg: 4.5),   // mwuaaaa
+    (fx: 0.71, fy: 0.89, tiltDeg: 2.4),   // mwaaa mwaaa
+    (fx: 0.12, fy: 0.28, tiltDeg: -10.0), // 😘
+    (fx: 0.11, fy: 0.55, tiltDeg: 9.0),   // 😚
   ];
 
   @override
@@ -113,13 +118,18 @@ final class LandscapeScatterStrategy extends ScatterLayoutStrategy {
 
     return List<LoveNotePlacement>.generate(messages.length, (int i) {
       final anchor = _anchors[i % _anchors.length];
+      final LoveMessage msg = messages[i];
       final Offset raw = Offset(
         viewport.width * anchor.fx,
         viewport.height * anchor.fy,
       );
-      final double noteWidth = messages[i].text.length > 30
-          ? (viewport.width * 0.24).clamp(210.0, 310.0)
-          : maxNoteWidth;
+      final double noteWidth = msg.voice == LoveNoteVoice.emojiKiss
+          ? 76.0
+          : (msg.text.length > 30
+              ? (viewport.width * 0.24).clamp(210.0, 310.0)
+              : (msg.text.length <= 16
+                  ? (viewport.width * 0.18).clamp(140.0, 230.0)
+                  : maxNoteWidth));
       final Offset safe = resolveSafeCenter(
         desired: raw,
         viewport: viewport,
@@ -129,7 +139,7 @@ final class LandscapeScatterStrategy extends ScatterLayoutStrategy {
         safePadding: safePadding,
       );
       return LoveNotePlacement(
-        message: messages[i],
+        message: msg,
         center: safe,
         maxWidth: noteWidth,
         baseFontSize: baseFont,
@@ -145,15 +155,20 @@ final class LandscapeScatterStrategy extends ScatterLayoutStrategy {
 final class PortraitScatterStrategy extends ScatterLayoutStrategy {
   const PortraitScatterStrategy();
 
-  // 3 handwritten notes floating in open upper paper, 4 cleanly below the ribbon.
+  // Scattered across open upper & lower cream paper pockets around Polaroid & ribbon.
   static const List<({double fx, double fy, double tiltDeg})> _anchors = [
-    (fx: 0.43, fy: 0.145, tiltDeg: -2.0), // i love you so so much my baby
-    (fx: 0.59, fy: 0.22, tiltDeg: 1.6),   // love na love kita aki
-    (fx: 0.39, fy: 0.295, tiltDeg: -1.8), // super pretty mo baby
-    (fx: 0.51, fy: 0.755, tiltDeg: 1.4),  // mahal na mahal kita, love love ko
-    (fx: 0.40, fy: 0.815, tiltDeg: -2.0), // miss na miss na kitaaaa
-    (fx: 0.60, fy: 0.87, tiltDeg: 1.6),   // i miss you so so much baby
-    (fx: 0.43, fy: 0.925, tiltDeg: -1.5), // crush na crush kita
+    (fx: 0.43, fy: 0.135, tiltDeg: -2.0), // i love you so so much my baby
+    (fx: 0.61, fy: 0.205, tiltDeg: 1.6),  // love na love kita aki
+    (fx: 0.37, fy: 0.275, tiltDeg: -1.8), // super pretty mo baby
+    (fx: 0.50, fy: 0.715, tiltDeg: 1.4),  // mahal na mahal kita, love love ko
+    (fx: 0.29, fy: 0.775, tiltDeg: -2.0), // miss na miss na kitaaaa
+    (fx: 0.56, fy: 0.835, tiltDeg: 1.6),  // i miss you so so much baby
+    (fx: 0.31, fy: 0.895, tiltDeg: -1.5), // crush na crush kita
+    (fx: 0.77, fy: 0.775, tiltDeg: 2.2),  // mwuaaa mwuaaaa
+    (fx: 0.47, fy: 0.068, tiltDeg: -2.2), // mwuaaaa
+    (fx: 0.70, fy: 0.895, tiltDeg: 2.0),  // mwaaa mwaaa
+    (fx: 0.16, fy: 0.205, tiltDeg: -9.0), // 😘
+    (fx: 0.84, fy: 0.275, tiltDeg: 9.0),  // 😚
   ];
 
   @override
@@ -164,34 +179,40 @@ final class PortraitScatterStrategy extends ScatterLayoutStrategy {
     required EdgeInsets safePadding,
   }) {
     final double baseFont = math
-        .min(viewport.width * 0.052, viewport.height * 0.027)
-        .clamp(16.0, 23.0);
-    final double maxNoteWidth = (viewport.width * 0.84).clamp(220.0, 350.0);
+        .min(viewport.width * 0.049, viewport.height * 0.0255)
+        .clamp(15.0, 22.0);
+    final double maxNoteWidth = (viewport.width * 0.82).clamp(210.0, 340.0);
     final double estHeight = baseFont * 1.85;
 
     final EdgeInsets padded = safePadding.copyWith(
-      top: safePadding.top + 16.0,
-      bottom: safePadding.bottom + 30.0,
+      top: safePadding.top + 12.0,
+      bottom: safePadding.bottom + 28.0,
     );
 
     return List<LoveNotePlacement>.generate(messages.length, (int i) {
       final anchor = _anchors[i % _anchors.length];
+      final LoveMessage msg = messages[i];
       final Offset raw = Offset(
         viewport.width * anchor.fx,
         viewport.height * anchor.fy,
       );
+      final double noteWidth = msg.voice == LoveNoteVoice.emojiKiss
+          ? 56.0
+          : (msg.text.length <= 15
+              ? (viewport.width * 0.44).clamp(130.0, 190.0)
+              : maxNoteWidth);
       final Offset safe = resolveSafeCenter(
         desired: raw,
         viewport: viewport,
         polaroidSafeZone: polaroidSafeZone,
-        noteWidth: maxNoteWidth * 0.68,
+        noteWidth: noteWidth * 0.68,
         noteHeight: estHeight,
         safePadding: padded,
       );
       return LoveNotePlacement(
-        message: messages[i],
+        message: msg,
         center: safe,
-        maxWidth: maxNoteWidth,
+        maxWidth: noteWidth,
         baseFontSize: baseFont,
         tiltRadians: anchor.tiltDeg * math.pi / 180.0,
         floatPhase: i * 0.85,

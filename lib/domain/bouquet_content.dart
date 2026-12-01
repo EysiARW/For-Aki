@@ -13,6 +13,9 @@ enum LoveNoteVoice {
 
   /// Delicate italic serif poetic whisper.
   serifWhisper,
+
+  /// Playful floating kiss emoji accent.
+  emojiKiss,
 }
 
 /// Optional hand-drawn fountain-pen doodle paired with a love note.
@@ -91,6 +94,16 @@ final class LoveMessage {
           height: 1.16,
           letterSpacing: 0.45,
           color: color,
+        );
+      case LoveNoteVoice.emojiKiss:
+        return TextStyle(
+          fontSize: scaled * 1.38,
+          height: 1.1,
+          fontFamilyFallback: const <String>[
+            'Apple Color Emoji',
+            'Segoe UI Emoji',
+            'Noto Color Emoji',
+          ],
         );
     }
   }
@@ -207,10 +220,50 @@ final class BouquetExperienceConfig {
           text: 'crush na crush kita',
           voice: LoveNoteVoice.marginHandwriting,
           color: BouquetPalette.inkDeepBlush,
-          revealDelay: 0.85,
+          revealDelay: 0.80,
           relativeScale: 1.02,
           entranceDirection: NoteEntranceDirection.glideFromRight,
           doodle: NoteDoodleAccent.arrowUpLeftToPortrait,
+        ),
+        LoveMessage(
+          text: 'mwuaaa mwuaaaa',
+          voice: LoveNoteVoice.marginHandwriting,
+          color: BouquetPalette.inkSoftPink,
+          revealDelay: 0.62,
+          relativeScale: 0.94,
+          entranceDirection: NoteEntranceDirection.bloomIn,
+        ),
+        LoveMessage(
+          text: 'mwuaaaa',
+          voice: LoveNoteVoice.marginHandwriting,
+          color: BouquetPalette.inkWhisperPink,
+          revealDelay: 0.68,
+          relativeScale: 0.92,
+          entranceDirection: NoteEntranceDirection.riseUp,
+        ),
+        LoveMessage(
+          text: 'mwaaa mwaaa',
+          voice: LoveNoteVoice.marginHandwriting,
+          color: BouquetPalette.inkHeroRose,
+          revealDelay: 0.84,
+          relativeScale: 0.96,
+          entranceDirection: NoteEntranceDirection.glideFromRight,
+        ),
+        LoveMessage(
+          text: '😘',
+          voice: LoveNoteVoice.emojiKiss,
+          color: BouquetPalette.inkHeroRose,
+          revealDelay: 0.52,
+          relativeScale: 1.00,
+          entranceDirection: NoteEntranceDirection.bloomIn,
+        ),
+        LoveMessage(
+          text: '😚',
+          voice: LoveNoteVoice.emojiKiss,
+          color: BouquetPalette.inkHeroRose,
+          revealDelay: 0.74,
+          relativeScale: 1.00,
+          entranceDirection: NoteEntranceDirection.bloomIn,
         ),
       ],
     );
